@@ -1,3 +1,5 @@
+> **Support independent research (one-time or monthly):** [Sponsor on GitHub Sponsors](https://github.com/sponsors/staccDOTsol)
+
 # erdos-432-lean
 
 Standalone zero-Mathlib Lean 4.37.1 formalization proving exact modulus avoidance, the parity dichotomy, and the universal prime-counting upper bound `|(A + B) cap [1, n]| <= pi(n)` for Erdos Problem #432 (pairwise coprime sumsets `A + B`).
