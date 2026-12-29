@@ -28,6 +28,7 @@ Toolchain: Lean `4.37.1`.
 ```sh
 lean -DautoImplicit=false Erdos432.lean
 lean -DautoImplicit=false Erdos432ModRigidity.lean
+lean -DautoImplicit=false Erdos432Residues.lean
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
@@ -49,6 +50,16 @@ Zero-import Lean `4.37.1` companion proving general-`m` infinite-hit residue dis
 - `Erdos432.erdos432_eventual_opposite_parity`: all sufficiently large elements of `A` have the same parity `p`, and all sufficiently large elements of `B` have parity `1 - p`.
 - `Erdos432.erdos432_eventual_mod_three`: at least one of `A` or `B` is eventually constant modulo `3`.
 - `Erdos432.exists_prime_factor`: every `x >= 2` has a prime factor `p <= x`.
+
+## Additional File: `Erdos432Residues.lean`
+
+Standalone Lean `4.37.1` companion (`import Init` only, zero Mathlib, zero `Std` imports, `5/5` theorems strictly `[propext, Classical.choice, Quot.sound]`):
+
+- `Erdos432Residues.erdos432_no_zero_in_sumset`: `0` cannot lie in `A + B` when `A, B` are infinite with pairwise coprime sumset.
+- `Erdos432Residues.erdos432_not_both_parities`: `A` cannot contain both parities whenever `B` is infinite (does not require `A` infinite).
+- `Erdos432Residues.erdos432_no_full_mod_m`: no summand covering every residue mod `m >= 2` with multiplicity `>= 2` when the other is nonempty.
+- `Erdos432Residues.erdos432_no_nonzero_mod_inf`: no summand covering every nonzero residue mod infinitely many `m` with multiplicity `>= 2` when the other is infinite (rules out odd primes and similar sets).
+- `Erdos432Residues.erdos432_counting_le_primeCount_sub_one`: for all `n >= 2` and any duplicate-free list `L` of elements of `A + B` all `<= n` with `1` not in `L`, `L.length + 1 <= primeCount n` (i.e., `|(A + B) cap [2, n]| <= pi(n) - 1`).
 
 ## License
 
