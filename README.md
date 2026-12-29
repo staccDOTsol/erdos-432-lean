@@ -27,10 +27,11 @@ Toolchain: Lean `4.37.1`.
 
 ```sh
 lean -DautoImplicit=false Erdos432.lean
+lean -DautoImplicit=false Erdos432ModRigidity.lean
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
-Axiom audit output:
+Axiom audit output (`Erdos432.lean`):
 
 - `Erdos432.erdos432_mod_avoidance`: `[propext, Classical.choice, Quot.sound]`
 - `Erdos432.erdos432_parity_dichotomy`: `[propext, Classical.choice, Quot.sound]`
@@ -38,6 +39,16 @@ Axiom audit output:
 - `Erdos432.erdos432_counting_le_primeCount`: `[propext, Classical.choice, Quot.sound]`
 
 No `sorry`, no `native_decide`, no custom axioms, no Mathlib, and no warnings.
+
+## Additional File: `Erdos432ModRigidity.lean`
+
+Zero-import Lean `4.37.1` companion proving general-`m` infinite-hit residue disjointness and mod-3 rigidity (`5/5` theorems strictly `[propext, Classical.choice, Quot.sound]`):
+
+- `Erdos432.inf_residues_no_zero_sum`: for all `m >= 2`, no infinite-hit residues `r in A_inf(m)` and `s in B_inf(m)` satisfy `(r + s) % m = 0`.
+- `Erdos432.disjoint_residue_count`: `|A_inf(m)| + |B_inf(m)| <= m` for all `m >= 2`.
+- `Erdos432.erdos432_eventual_opposite_parity`: all sufficiently large elements of `A` have the same parity `p`, and all sufficiently large elements of `B` have parity `1 - p`.
+- `Erdos432.erdos432_eventual_mod_three`: at least one of `A` or `B` is eventually constant modulo `3`.
+- `Erdos432.exists_prime_factor`: every `x >= 2` has a prime factor `p <= x`.
 
 ## License
 
